@@ -193,7 +193,7 @@ function sMembers(){
 }
 function sCoupons(){
   const st=D.bookStatus, sold=st.Received||0, R=180, Cc=2*Math.PI*R;
-  const top=D.sellers.slice(0,8).map(([n,c])=>({name:n,amt:c}));
+  const top=D.sellers.slice(0,10).map(([n,c])=>({name:n,amt:c}));
   return `<h2>Coupon sales</h2>
   <div class="two">
     <div class="card" style="text-align:center">
@@ -203,7 +203,7 @@ function sCoupons(){
       <div class="st3"><div><b>${sold}</b><span>Sold</span></div><div><b>${st.Unsold||0}</b><span>Unsold</span></div><div><b>${st.Missing||0}</b><span>Missing</span></div></div>
     </div>
     <div class="card" style="padding:30px 40px;display:flex;flex-direction:column">
-      <div class="lbl" style="margin-bottom:14px">Top sellers · books sold</div>
+      <div class="lbl" style="margin-bottom:14px">Top 10 sellers · books sold</div>
       <div class="rank" style="flex:1">${rankRows(top,top[0].amt,'var(--teal)')}</div>
     </div>
   </div>`;
