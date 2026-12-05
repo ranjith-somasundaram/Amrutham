@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap">
 <style>
-/* TV wall: a fixed 1920×1080 stage scaled to any screen; five slides rotate. Clean white, indigo ink, stage gold. */
+/* TV wall: a fixed 1920×1080 stage scaled to any screen; six slides, changed by click or keys. Clean white, indigo ink, stage gold. */
 :root{
   --bg:#F4F3FA; --panel:#FFFFFF; --ink:#1A1445; --muted:#6B6890; --line:#E3E1EF; --track:#ECEAF5;
   --indigo:#3B2C9A; --gold:#D4930F; --gold-ink:#8C5D00; --teal:#0F8F7A; --red:#C93A50; --green:#14895B;
@@ -30,6 +30,8 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;color:var(--
 .hd .nav{margin-left:auto;display:flex;align-items:center;gap:14px}
 .dot{width:16px;height:16px;border-radius:50%;background:var(--line);transition:background .3s,width .3s;border:0;padding:0;cursor:pointer}
 .dot.on{background:var(--indigo);width:52px;border-radius:999px}
+.arw{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-size:46px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 6px}
+.arw:hover{border-color:var(--indigo);color:var(--indigo)}
 .slab{font-size:26px;font-weight:800;color:var(--muted);margin-right:10px;letter-spacing:.04em}
 
 /* slides */
@@ -46,12 +48,17 @@ h2{font-family:var(--f-display);font-weight:700;font-size:64px;line-height:1;mar
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--gold))}
 
 /* slide 1: result */
+.kp4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.kp4 .card{padding:28px 34px}
+.kp4 .v{font-size:96px;margin-top:10px}
+.kp4 .profit{background:linear-gradient(135deg,#E8F7EF,#FFFFFF 70%);border-color:#BFE6D2}
+.kp4 .profit .v{color:var(--green)}
 .src{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.src .card{position:relative;overflow:hidden;padding-top:40px}
+.src .card{position:relative;overflow:hidden;padding:32px 36px 26px}
 .src .card::before{content:"";position:absolute;left:0;top:0;right:0;height:12px;background:var(--c)}
-.src .v{font-size:120px;margin-top:14px}
+.src .v{font-size:96px;margin-top:10px}
 .src .pc{font-size:30px;font-weight:700;color:var(--muted);margin-top:10px}
-.mix{display:flex;height:30px;border-radius:999px;overflow:hidden;gap:6px;margin:30px 0 34px}
+.mix{display:flex;height:26px;border-radius:999px;overflow:hidden;gap:6px;margin:26px 0 0}
 .mix i{display:block;height:100%}
 .eq{display:grid;grid-template-columns:1fr auto 1fr auto 1.25fr;align-items:center;gap:30px}
 .eq .card{padding:30px 36px}
@@ -113,14 +120,12 @@ h2{font-family:var(--f-display);font-weight:700;font-size:64px;line-height:1;mar
   <header class="hd">
     <div class="plate"><img src="../title.webp" alt="Nattarangu"></div>
     <div class="t"><b>Amrutham Family</b><span>41st Anniversary · Final Accounts</span></div>
-    <div class="nav"><span class="slab" id="slab"></span><div id="dots" style="display:flex;gap:12px"></div></div>
+    <div class="nav"><button class="arw" id="prev" aria-label="Previous slide">‹</button><span class="slab" id="slab"></span><div id="dots" style="display:flex;gap:12px"></div><button class="arw" id="next" aria-label="Next slide">›</button></div>
   </header>
   <div class="slides" id="slides"></div>
-  <div class="prog"><i id="prog"></i></div>
 </div>
 <script>
-const D = {"gold": 16500, "goldParts": [{"name": "Bhima Sponsorship", "amt": 3000, "resp": "Bedi"}, {"name": "Bhima Gold Scheme", "amt": 6750, "resp": "ICA"}, {"name": "Bhima Second Payment", "amt": 6750, "resp": "ICA"}], "sponsorship": 34300, "coupons": 23340, "total": 74140, "expenses": 35311.27, "sponsors": [{"name": "Chandrangurukkal", "amt": 20000}, {"name": "Jotun", "amt": 2000}, {"name": "Q CARS", "amt": 2000}, {"name": "Geetham Auditorium (Yesudas)", "amt": 2000}, {"name": "Ashokettan", "amt": 1000}, {"name": "Dar Al Hay", "amt": 1000}, {"name": "Exceed Tours and Travels", "amt": 1000}, {"name": "Pran", "amt": 1000}, {"name": "Anka Logix LLC", "amt": 500}, {"name": "Kaladar Das - Priyadarshini", "amt": 500}, {"name": "LIVA Shipping LLC", "amt": 500}, {"name": "Advance Integration Automation Praveen Raj - IPF", "amt": 500}, {"name": "BSA", "amt": 500}, {"name": "Velvetek", "amt": 500}, {"name": "Offroad Stallions", "amt": 300}, {"name": "Resources MENA", "amt": 250}, {"name": "ABC Computers", "amt": 250}, {"name": "Innovative Corner", "amt": 250}, {"name": "Al Ahabab Sijith & Vishnu", "amt": 250}], "nSponsors": 19, "books": 120, "bookStatus": {"Received": 117, "Missing": 1, "Unsold": 2}, "sellers": [["Bedi", 31], ["Suneesh Sasidharan", 23], ["Dhanesh", 7], ["Thripti", 4], ["Rahul Karan", 4], ["Anoop", 4], ["Jayaprakash", 4], ["Sooraj Sivan", 3], ["Prasanth", 3], ["Sujith", 3], ["Pramod.N", 2], ["Ranjith", 2], ["Harish Haridas", 2], ["Nishin", 2], ["Sijith Sivan", 2], ["Prasobh.N", 2], ["Sreejith", 2], ["Devan", 2], ["Shibu", 2], ["Vijeesh", 2], ["Hima", 2], ["Sunil Das", 2], ["Raveendran", 2], ["Sasikumar", 1], ["Ajith", 1], ["Arun Kumar", 1], ["Nithish/Hita", 1], ["Vishnu", 1]], "categories": [{"item": "Venue", "amt": 6950}, {"item": "Artists UAE", "amt": 6000}, {"item": "Sound, Light, Screen", "amt": 5000}, {"item": "Prize", "amt": 4420.3}, {"item": "F&B", "amt": 2694.35}, {"item": "Event Momento + Printing", "amt": 2307}, {"item": "ICA Programme", "amt": 2208.17}, {"item": "Media Coverage", "amt": 1500}, {"item": "Chendamelam", "amt": 1200}, {"item": "Stage Decoration", "amt": 1136.15}, {"item": "Chief Guest", "amt": 1000}, {"item": "Anchor Cost", "amt": 650}, {"item": "Misc", "amt": 245.3}], "budget": [{"item": "Artists UAE", "budget": 6500, "actual": 6000}, {"item": "Sound, Light, Screen", "budget": 5000, "actual": 5000}, {"item": "Venue", "budget": 7500, "actual": 6950}, {"item": "Lucky Draw Ticket Price", "budget": 4000, "actual": 4420.3}, {"item": "Food", "budget": 800, "actual": 2694.35}, {"item": "Chendamelam", "budget": 1200, "actual": 1200}, {"item": "ICA Program to Devan(If required)", "budget": 2500, "actual": 2208.17}, {"item": "Stage Seating", "budget": 1500, "actual": 0}, {"item": "Media Coverage", "budget": 1500, "actual": 1500}, {"item": "Stage Decoration", "budget": 2000, "actual": 1136.15}, {"item": "Event Momento + Printing", "budget": 1000, "actual": 2307}, {"item": "Misc", "budget": 1500, "actual": 245.3}, {"item": "Chief Guest", "budget": 0, "actual": 1000}, {"item": "Anchor", "budget": 0, "actual": 650}], "budgetTotal": 35000};
-const SECONDS = 14;
+const D = {"gold": 16500, "goldParts": [{"name": "Bhima Sponsorship", "amt": 3000, "resp": "Bedi"}, {"name": "Bhima Gold Scheme", "amt": 6750, "resp": "ICA"}, {"name": "Bhima Second Payment", "amt": 6750, "resp": "ICA"}], "sponsorship": 34300, "coupons": 23340, "total": 74140, "expenses": 35311.27, "sponsors": [{"name": "Chandrangurukkal", "amt": 20000}, {"name": "Jotun", "amt": 2000}, {"name": "Q CARS", "amt": 2000}, {"name": "Geetham Auditorium (Yesudas)", "amt": 2000}, {"name": "Ashokettan", "amt": 1000}, {"name": "Dar Al Hay", "amt": 1000}, {"name": "Exceed Tours and Travels", "amt": 1000}, {"name": "Pran", "amt": 1000}, {"name": "Anka Logix LLC", "amt": 500}, {"name": "Kaladar Das - Priyadarshini", "amt": 500}, {"name": "LIVA Shipping LLC", "amt": 500}, {"name": "Advance Integration Automation Praveen Raj - IPF", "amt": 500}, {"name": "BSA", "amt": 500}, {"name": "Velvetek", "amt": 500}, {"name": "Offroad Stallions", "amt": 300}, {"name": "Resources MENA", "amt": 250}, {"name": "ABC Computers", "amt": 250}, {"name": "Innovative Corner", "amt": 250}, {"name": "Al Ahabab Sijith & Vishnu", "amt": 250}], "nSponsors": 19, "books": 120, "bookStatus": {"Received": 117, "Missing": 1, "Unsold": 2}, "sellers": [["Bedi", 31], ["Suneesh Sasidharan", 23], ["Dhanesh", 7], ["Thripti", 4], ["Rahul Karan", 4], ["Anoop", 4], ["Jayaprakash", 4], ["Sooraj Sivan", 3], ["Prasanth", 3], ["Sujith", 3], ["Pramod.N", 2], ["Ranjith", 2], ["Harish Haridas", 2], ["Nishin", 2], ["Sijith Sivan", 2], ["Prasobh.N", 2], ["Sreejith", 2], ["Devan", 2], ["Shibu", 2], ["Vijeesh", 2], ["Hima", 2], ["Sunil Das", 2], ["Raveendran", 2], ["Sasikumar", 1], ["Ajith", 1], ["Arun Kumar", 1], ["Nithish/Hita", 1], ["Vishnu", 1]], "categories": [{"item": "Venue", "amt": 6950}, {"item": "Artists UAE", "amt": 6000}, {"item": "Sound, Light, Screen", "amt": 5000}, {"item": "Prize", "amt": 4420.3}, {"item": "F&B", "amt": 2694.35}, {"item": "Event Momento + Printing", "amt": 2307}, {"item": "ICA Programme", "amt": 2208.17}, {"item": "Media Coverage", "amt": 1500}, {"item": "Chendamelam", "amt": 1200}, {"item": "Stage Decoration", "amt": 1136.15}, {"item": "Chief Guest", "amt": 1000}, {"item": "Anchor Cost", "amt": 650}, {"item": "Misc", "amt": 245.3}], "budget": [{"item": "Artists UAE", "budget": 6500, "actual": 6000}, {"item": "Sound, Light, Screen", "budget": 5000, "actual": 5000}, {"item": "Venue", "budget": 7500, "actual": 6950}, {"item": "Lucky Draw Ticket Price", "budget": 4000, "actual": 4420.3}, {"item": "Food", "budget": 800, "actual": 2694.35}, {"item": "Chendamelam", "budget": 1200, "actual": 1200}, {"item": "ICA Program to Devan(If required)", "budget": 2500, "actual": 2208.17}, {"item": "Stage Seating", "budget": 1500, "actual": 0}, {"item": "Media Coverage", "budget": 1500, "actual": 1500}, {"item": "Stage Decoration", "budget": 2000, "actual": 1136.15}, {"item": "Event Momento + Printing", "budget": 1000, "actual": 2307}, {"item": "Misc", "budget": 1500, "actual": 245.3}, {"item": "Chief Guest", "budget": 0, "actual": 1000}, {"item": "Anchor", "budget": 0, "actual": 650}], "budgetTotal": 35000, "byMember": [{"name": "Bedi", "amt": 23000, "sponsors": ["Chandrangurukkal", "Bhima Sponsorship"]}, {"name": "ICA", "amt": 13500, "sponsors": ["Bhima Gold Scheme", "Bhima Second Payment"]}, {"name": "Jayaprakash", "amt": 4500, "sponsors": ["Advance Integration Automation Praveen Raj - IPF", "Q CARS", "Geetham Auditorium (Yesudas)"]}, {"name": "Arun/Mohandas", "amt": 3000, "sponsors": ["Jotun", "Dar Al Hay"]}, {"name": "Nishin", "amt": 2000, "sponsors": ["Anka Logix LLC", "LIVA Shipping LLC", "Exceed Tours and Travels"]}, {"name": "Suneesh", "amt": 1750, "sponsors": ["Kaladar Das - Priyadarshini", "BSA", "ABC Computers", "Velvetek"]}, {"name": "Rahul", "amt": 1250, "sponsors": ["Innovative Corner", "Pran"]}, {"name": "Ashokettan", "amt": 1000, "sponsors": ["Ashokettan"]}, {"name": "Sooraj", "amt": 300, "sponsors": ["Offroad Stallions"]}, {"name": "Arun", "amt": 250, "sponsors": ["Resources MENA"]}, {"name": "Sijith/Vishnu", "amt": 250, "sponsors": ["Al Ahabab Sijith & Vishnu"]}]};
 const fmt = n => Math.round(n).toLocaleString('en-US');
 const pct = (a,b) => b ? a/b : 0;
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -129,17 +134,18 @@ const profit = D.total - D.expenses;
 
 function sResult(){
   const parts=[['Sponsorship',D.sponsorship,C.sp],['Bhima Gold',D.gold,C.gold],['Coupon Sales',D.coupons,C.cp]];
+  const margin=pct(profit,D.expenses)*100;
   return `<h2>Event result</h2>
-  <div class="src">${parts.map(([l,v,c],i)=>`<div class="card rise" style="--c:${c};animation-delay:${i*.08}s"><div class="lbl">${l}</div><div class="big v num" style="color:${c}">${fmt(v)}</div><div class="pc">${(pct(v,D.total)*100).toFixed(1)}% of total raised</div></div>`).join('')}</div>
-  <div class="mix">${parts.map(([l,v,c])=>`<i class="grow" style="width:${(pct(v,D.total)*100).toFixed(2)}%;background:${c}"></i>`).join('')}</div>
-  <div class="eq">
-    <div class="card rise"><div class="lbl">Total raised</div><div class="big v num">${fmt(D.total)}</div></div>
-    <div class="op">−</div>
-    <div class="card rise" style="animation-delay:.1s"><div class="lbl">Expenses</div><div class="big v num" style="color:var(--red)">${fmt(D.expenses)}</div></div>
-    <div class="op">=</div>
-    <div class="card profit rise" style="animation-delay:.2s"><div class="lbl">Profit from the event</div><div class="big v num">${fmt(profit)}</div><span class="chip">${(pct(profit,D.total)*100).toFixed(1)}% margin</span></div>
+  <div class="kp4">
+    <div class="card rise"><div class="lbl">Budget</div><div class="big v num">${fmt(D.budgetTotal)}</div></div>
+    <div class="card rise" style="animation-delay:.06s"><div class="lbl">Expenses</div><div class="big v num" style="color:var(--red)">${fmt(D.expenses)}</div></div>
+    <div class="card rise" style="animation-delay:.12s"><div class="lbl">Total raised</div><div class="big v num" style="color:var(--indigo)">${fmt(D.total)}</div></div>
+    <div class="card profit rise" style="animation-delay:.18s"><div class="lbl">Profit</div><div class="big v num">${fmt(profit)}</div><span class="chip">${margin.toFixed(0)}% margin</span></div>
   </div>
-  <div class="foot"><span>All amounts in AED · Bhima Gold = Bhima Sponsorship + Gold Scheme + Second Payment</span><span>Pending payments counted as received</span></div>`;
+  <div class="lbl" style="margin:34px 0 18px">How we raised ${fmt(D.total)}</div>
+  <div class="src">${parts.map(([l,v,c],i)=>`<div class="card rise" style="--c:${c};animation-delay:${.24+i*.06}s"><div class="lbl">${l}</div><div class="big v num" style="color:${c}">${fmt(v)}</div><div class="pc">${(pct(v,D.total)*100).toFixed(1)}% of total raised</div></div>`).join('')}</div>
+  <div class="mix">${parts.map(([l,v,c])=>`<i class="grow" style="width:${(pct(v,D.total)*100).toFixed(2)}%;background:${c}"></i>`).join('')}</div>
+  <div class="foot"><span>All amounts in AED · Margin = profit ÷ expenses</span><span>Pending payments counted as received</span></div>`;
 }
 function sBudget(){
   const max=Math.max(...D.budget.map(b=>Math.max(b.budget,b.actual)));
@@ -171,11 +177,19 @@ function sSponsors(){
   return `<h2>Our sponsors</h2>
   <div class="two">
     <div class="stack">
-      <div class="card rise"><div class="lbl">Sponsorship total</div><div class="big v num">${fmt(D.sponsorship+D.gold)}</div><div class="verdict" style="color:var(--muted)">${all.length} sponsors</div></div>
+      <div class="card rise"><div class="lbl">Sponsorship total</div><div class="big v num">${fmt(D.sponsorship+D.gold)}</div><div style="display:grid;grid-template-columns:auto auto;justify-content:space-between;row-gap:6px;margin-top:16px;font-size:30px;font-weight:700"><span>Sponsorship</span><b class="num" style="color:var(--indigo)">${fmt(D.sponsorship)}</b><span>+ Bhima Gold</span><b class="num" style="color:var(--gold-ink)">${fmt(D.gold)}</b></div><div class="verdict" style="color:var(--muted);font-size:28px">${all.length} sponsors</div></div>
       <div class="card rise" style="animation-delay:.1s"><div class="lbl">Also supported by</div><div class="more">${rest.map(r=>`<b>${esc(r.name)}</b>`).join(' · ')}</div></div>
     </div>
     <div class="card" style="padding:30px 40px"><div class="rank">${rankRows(top,top[0].amt)}</div></div>
   </div>`;
+}
+function sMembers(){
+  const list=D.byMember.map(m=>({name:m.name,amt:m.amt,n:m.sponsors.length}));
+  return `<h2>Who brought the sponsors</h2>
+  <div class="card" style="flex:1;padding:28px 44px;display:flex;flex-direction:column">
+    <div class="rank" style="flex:1">${list.map((x,i)=>`<div class="rk" style="grid-template-columns:54px 470px 1fr 230px;font-size:32px"><span class="i">${i+1}</span><span class="n">${esc(x.name)} <span style="font-family:var(--f-body);font-weight:700;font-size:24px;color:var(--muted)">· ${x.n} sponsor${x.n===1?'':'s'}</span></span><div class="bar" style="height:30px"><i class="grow" style="width:${(pct(x.amt,list[0].amt)*100).toFixed(2)}%;animation-delay:${i*.04}s"></i></div><span class="v num" style="font-size:42px">${fmt(x.amt)}</span></div>`).join('')}</div>
+  </div>
+  <div class="foot"><span>Sponsorship total AED ${fmt(D.sponsorship+D.gold)} · by the member responsible for each sponsor</span><span>Thank you, team</span></div>`;
 }
 function sCoupons(){
   const st=D.bookStatus, sold=st.Received||0, R=180, Cc=2*Math.PI*R;
@@ -203,31 +217,28 @@ function sSpend(){
   <div class="foot"><span>Total spend AED ${fmt(D.expenses)}</span><span>Thank you to every sponsor, seller and volunteer</span></div>`;
 }
 
-const SL=[['result','Result',sResult],['budget','Budget',sBudget],['sponsors','Sponsors',sSponsors],['coupons','Coupons',sCoupons],['spend','Spend',sSpend]];
+const SL=[['result','Result',sResult],['budget','Budget',sBudget],['sponsors','Sponsors',sSponsors],['members','Members',sMembers],['coupons','Coupons',sCoupons],['spend','Spend',sSpend]];
 const box=document.getElementById('slides'), dots=document.getElementById('dots');
 box.innerHTML=SL.map(([id,,f])=>`<section class="slide" id="s-${id}">${f()}</section>`).join('');
 dots.innerHTML=SL.map(([id,l],i)=>`<button class="dot" aria-label="${l}" data-i="${i}"></button>`).join('');
-let cur=-1, t0=0, paused=false;
+let cur=-1;
 function show(i){
-  cur=(i+SL.length)%SL.length; t0=performance.now();
+  cur=(i+SL.length)%SL.length;
   document.querySelectorAll('.slide').forEach((s,k)=>{ s.classList.toggle('on',k===cur); if(k===cur){ const c=s.cloneNode(true); s.replaceWith(c); } });
   document.querySelectorAll('.dot').forEach((d,k)=>d.classList.toggle('on',k===cur));
   document.getElementById('slab').textContent=SL[cur][1];
   const ring=document.querySelector('.slide.on circle.val'); if(ring) requestAnimationFrame(()=>requestAnimationFrame(()=>ring.style.strokeDashoffset=ring.dataset.off));
   try{ history.replaceState(null,'','#'+SL[cur][0]); }catch(e){}
 }
-function tick(now){
-  const p=Math.min(1,(now-t0)/(SECONDS*1000));
-  document.getElementById('prog').style.width=(paused?0:p*100)+'%';
-  if(!paused && p>=1) show(cur+1);
-  requestAnimationFrame(tick);
-}
+
 function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080); document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`; }
 addEventListener('resize',fit); fit();
 dots.addEventListener('click',e=>{ const b=e.target.closest('.dot'); if(b) show(+b.dataset.i); });
-addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='PageDown') show(cur+1); else if(e.key==='ArrowLeft'||e.key==='PageUp') show(cur-1); else if(e.key===' '){ paused=!paused; t0=performance.now(); e.preventDefault(); } else if(e.key==='f'){ document.documentElement.requestFullscreen?.().catch(()=>{}); } });
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='PageDown') show(cur+1); else if(e.key==='ArrowLeft'||e.key==='PageUp') show(cur-1); else if(e.key===' '){ show(cur+1); e.preventDefault(); } else if(e.key==='f'){ document.documentElement.requestFullscreen?.().catch(()=>{}); } });
 const start=Math.max(0,SL.findIndex(s=>'#'+s[0]===location.hash));
-show(start); requestAnimationFrame(tick);
+show(start);
+document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+document.getElementById('next').addEventListener('click',()=>show(cur+1));
 </script>
 </body>
 </html>
